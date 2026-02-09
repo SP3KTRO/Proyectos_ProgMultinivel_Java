@@ -1,0 +1,23 @@
+Poker ;3500;3
+Aguardiente ;45000;1
+Todo Rico ;5000;4
+Poker ;3500;1
+Aguardiente ;45000;1
+Club Colombia ;5000;2
+Todo Rico ;5000;2
+Poker ;3500;3
+Club Colombia ;5000;2
+Vino ;30000;1
+Maní ;2000;2
+Poker ;3500;7
+Aguardiente ;45000;1
+Maní ;2000;2
+Club Colombia ;5000;0;0.0
+Poker ;3500;5;17500.0
+Ron ;55000;3;165000.0
+Todo Rico ;5000;4;20000.0
+Corona ;6000;2;12000.0
+Poker ;3500;2;7000.0
+Vino ;30000;2;60000.0
+Todo Rico ;5000;2;10000.0
+Poker ;3500;0;0.0

@@ -1,0 +1,6 @@
+FMR-266;Cliente;Juan Perez;64987654;33
+FMR-507;Cliente;Laura Diaz;123124;32
+FMR-152;Cliente;Pedro Gomez;987564578;20
+FMR-874;Cliente;Martha Gutierrez;214132412323;44
+FMR-439;Cliente;Santiago Mogollon;1341231231;22
+FMR-231;Cliente;Rocio Rodriguez;987654321;22

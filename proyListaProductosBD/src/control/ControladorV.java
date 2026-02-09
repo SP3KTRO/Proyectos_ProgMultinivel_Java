@@ -1,0 +1,80 @@
+//Presentado por: Daniel Callejas
+//20212578014
+package control;
+
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import javax.swing.JOptionPane;
+import javax.swing.JTable;
+import javax.swing.table.DefaultTableModel;
+import modelo.*;
+import vista.*;
+
+public class ControladorV implements ActionListener{
+    private ListaProductos listaP;
+    private Ventana frmP;
+    //constructores
+
+    public ControladorV(ListaProductos listaP, Ventana frmP) {
+        this.listaP = listaP;
+        this.frmP = frmP;
+    } 
+    public ControladorV() {
+        this.listaP = new ListaProductos();
+        this.frmP = new Ventana();
+    }
+    //getter and setter
+
+    public ListaProductos getListaP() {
+        return listaP;
+    }
+
+    public void setListaP(ListaProductos listaP) {
+        this.listaP = listaP;
+    }
+
+    public Ventana getFrmP() {
+        return frmP;
+    }
+
+    public void setFrmP(Ventana frmP) {
+        this.frmP = frmP;
+    }
+    
+    //iniciar
+    public void iniciar(){
+        frmP.setTitle("Lista de Productos (JTable)");
+        frmP.setLocationRelativeTo(null);
+        frmP.getTxtCod().setEnabled(false);
+        frmP.getBtnRegistrar().addActionListener(this);
+        frmP.setVisible(true);
+   }
+
+    @Override
+    public void actionPerformed(ActionEvent e) {
+    if (e.getSource().equals(frmP.getBtnRegistrar())){
+        Producto objP = new Producto();
+        try{
+        objP.setNom(frmP.getTxtNom().getText());
+        objP.setPrecio(Double.parseDouble(frmP.getTxtPre().getText()));
+        objP.setCant(Integer.parseInt(frmP.getTxtCant().getText()));
+        frmP.getTxtCod().setText(objP.getCod());
+        listaP.getlistaP().add(objP);
+        agregarProductos(objP, frmP.getTblDatos());
+        JOptionPane.showMessageDialog(frmP, objP.toString()+
+                                      "\nSub Total: " + objP.valorPago()+
+                                      "\nIVA: "+ objP.IVA());
+        }
+        catch(NumberFormatException ex){
+            String []dato=ex.getMessage().split(":");
+            JOptionPane.showMessageDialog(frmP,"Error en dato numérico: "+dato[1]);
+        }
+    }
+    }
+    public void agregarProductos(Producto prod, JTable tabla){
+        Object datos[]= {prod.getCod(), prod.getNom(), prod.getPrecio(),
+                         prod.getCant(), prod.valorPago()};
+        DefaultTableModel plantilla= (DefaultTableModel) tabla.getModel();
+        plantilla.addRow(datos);
+    }
+}

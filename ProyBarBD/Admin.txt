@@ -1,0 +1,4 @@
+FRM-515;Administrador;Stiven Velasquez;1024598166;23;0
+FRM-1034;Administrador;Stiven Velasquez;1024598166;23;1
+FRM-260;Administrador;Daniel Callejas;1024889663;24;2
+FMR-770;Daniel Callejas;102451478;25;321
